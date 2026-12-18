@@ -18,16 +18,30 @@ A full‑stack web application that lets you add, view, and delete monitored web
 - **Environment:** dotenv for configuration  
 
 ### Project Structure
+
+```text
+Uptime_Monitor/
+├── backend/
+│   ├── .env.example        # Environment variable template
+│   ├── cron.js             # Cron job that pings all websites every minute
+│   ├── models.js           # Mongoose schemas for Website & Log
+│   └── server.js           # Express routes (POST /add-website, GET /websites, GET /logs, DELETE /websites/:id)
+├── frontend/
+│   └── src/
+│       ├── components/
+│       │   ├── SiteGraphs.css      # Styling for uptime and latency charts
+│       │   └── SiteGraphs.jsx      # Recharts component for rendering per-site latency graphs
+│       ├── pages/
+│       │   ├── AnalyticsPage.css   # Styling for the analytics dashboard view
+│       │   └── AnalyticsPage.jsx   # Page view displaying detailed logs and site analytics
+│       └── App.jsx                 # Main React component with forms, lists, and navigation
+├── screenshots/
+│   ├── analytics.png       # Screenshot of the uptime/latency analytics view
+│   └── home.png            # Screenshot of the main website monitoring dashboard
+├── .gitignore              # Specifies intentionally untracked files to ignore
+└── README.md               # Project documentation and setup instructions
 ```
-backend/
-│   server.js      # Express routes (POST /add-website, GET /websites, GET /logs, DELETE /websites/:id)
-│   cron.js        # Cron job that pings all websites every minute
-│   models.js      # Mongoose schemas for Website & Log
-│   .env.example # Environment variable template
-frontend/
-│   src/
-│       App.jsx    # Main React component with forms, lists, and charts
-```
+
 
 ### Database Schema
 **`websites` collection**
