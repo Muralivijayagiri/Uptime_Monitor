@@ -6,7 +6,7 @@ A full‑stack web application that lets you add, view, and delete monitored web
 - Add new websites via a simple form (validates URL format)  
 - List all saved websites and view their status  
 - View latency charts per website using Recharts  
-- Delete websites with confirmation  
+- Delete websites
 - Automatic health checks every minute via a Node‑cron job  
 - Persists data in MongoDB Atlas  
 
