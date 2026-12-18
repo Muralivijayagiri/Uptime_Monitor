@@ -95,7 +95,12 @@ function App() {
         <LineChart width={550} height={250} data={chartData}>
           <XAxis dataKey="time" tick={false} tickLine={false} label="Time" />
           <YAxis
-            label={{ value: "Latency (seconds)", angle: -90, position: "insideLeft" }}
+            label={{
+              value: "Latency (seconds)",
+              angle: -90,
+              position: "insideLeft",
+              textAnchor: "middle",
+            }}
             tickFormatter={(value) => Number(value).toFixed(2)}
           />
           <Tooltip
