@@ -1,4 +1,4 @@
-# Website Uptime Monitor
+# Website Monitor
 
 A full‑stack web application that lets you add, view, and delete monitored websites, with a backend cron job that pings each site every minute and stores uptime/latency logs.
 

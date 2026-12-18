@@ -71,7 +71,7 @@ function App() {
 
   return (
     <div className="container">
-      <h1>Uptime Monitor</h1>
+      <h1>Website Monitor</h1>
 
       {loadError && (
         <p className="error" style={{ color: "red", marginBottom: "1rem" }}>

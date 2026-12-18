@@ -15,7 +15,7 @@ async function startServer() {
   console.log("Server connected to MongoDB using Mongoose!");
 
   app.listen(5000, function () {
-    console.log("Backend server is running on http://localhost:5000");
+    console.log("Website Monitor is running on http://localhost:5000");
   });
 }
 
