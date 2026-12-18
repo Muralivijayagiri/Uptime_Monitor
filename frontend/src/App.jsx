@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { API_BASE } from "./config/api";
 import AnalyticsPage from "./pages/AnalyticsPage";
 import "./App.css";
 
@@ -14,7 +15,7 @@ function App() {
 
     async function fetchWebsites() {
       try {
-        const response = await fetch("http://localhost:5000/websites");
+        const response = await fetch(`${API_BASE}/websites`);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         const data = await response.json();
@@ -38,7 +39,7 @@ function App() {
     const formValues = Object.fromEntries(new FormData(event.target));
 
     try {
-      const response = await axios.post("http://localhost:5000/add-website", formValues);
+      const response = await axios.post(`${API_BASE}/add-website`, formValues);
       setWebsites([...websites, response.data.website]);
       event.target.reset();
       setLoadError(null);
@@ -50,7 +51,7 @@ function App() {
 
   async function handleDelete(id) {
     try {
-      await axios.delete("http://localhost:5000/websites/" + id);
+      await axios.delete(`${API_BASE}/websites/` + id);
       setWebsites(websites.filter((site) => site._id !== id));
     } catch (error) {
       console.error("Failed to delete website:", error);

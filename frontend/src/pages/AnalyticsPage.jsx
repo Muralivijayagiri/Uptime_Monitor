@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import SiteGraphs from "../components/SiteGraphs";
 import "./AnalyticsPage.css";
+import { API_BASE } from "../config/api";
 
 const TIME_RANGES = ["Last 24h", "7d", "30d", "All"];
 
@@ -22,7 +23,7 @@ function AnalyticsPage({ selectedSite, onBack }) {
 
     async function fetchSiteLogs() {
       try {
-        const response = await fetch(`http://localhost:5000/logs?${query.toString()}`);
+        const response = await fetch(`${API_BASE}/logs?${query.toString()}`);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         const data = await response.json();
