@@ -93,9 +93,15 @@ function App() {
         <h1>{selectedSite.name}</h1>
         <p>{selectedSite.url}</p>
         <LineChart width={550} height={250} data={chartData}>
-          <XAxis dataKey="time" />
-          <YAxis />
-          <Tooltip />
+          <XAxis dataKey="time" tick={false} tickLine={false} label="Time" />
+          <YAxis
+            label={{ value: "Latency (seconds)", angle: -90, position: "insideLeft" }}
+            tickFormatter={(value) => Number(value).toFixed(2)}
+          />
+          <Tooltip
+            labelFormatter={(time) => `Time: ${time}`}
+            formatter={(value) => [`${Number(value).toFixed(2)} sec`, "Latency"]}
+          />
           <Line dataKey="latency" stroke="#2563eb" />
         </LineChart>
       </div>
