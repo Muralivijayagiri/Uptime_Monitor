@@ -1,30 +1,21 @@
-/* Page background and default font */
+/* Shared page defaults and website-list styles. */
 * {
   box-sizing: border-box;
 }
 
-.add-form button:hover {
-  background-color: #1d4ed8;
-}
-
-.delete-btn:hover {
-  background-color: #b91c1c;
-}
-
 body {
-  font-family: Arial, sans-serif;
-  background-color: #f5f7fa;
   margin: 0;
   padding: 20px;
+  font-family: Arial, sans-serif;
+  background-color: #f5f7fa;
 }
 
-/* Main white card in the center */
 .container {
   max-width: 600px;
   margin: 40px auto;
-  background: white;
   padding: 24px;
   border-radius: 8px;
+  background: white;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
@@ -33,7 +24,6 @@ h2 {
   margin-top: 0;
 }
 
-/* Input boxes and Add button row */
 .add-form {
   display: flex;
   gap: 10px;
@@ -49,18 +39,21 @@ h2 {
 
 .add-form button {
   padding: 10px 18px;
-  background-color: #2563eb;
-  color: white;
   border: none;
   border-radius: 4px;
+  color: white;
+  background-color: #2563eb;
   cursor: pointer;
 }
 
-/* Saved websites list */
+.add-form button:hover {
+  background-color: #1d4ed8;
+}
+
 .website-list {
-  list-style: none;
-  padding: 0;
   margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
 .website-item {
@@ -68,9 +61,9 @@ h2 {
   justify-content: space-between;
   align-items: center;
   padding: 12px;
+  margin-bottom: 10px;
   border: 1px solid #e5e7eb;
   border-radius: 6px;
-  margin-bottom: 10px;
 }
 
 .website-item p {
@@ -79,174 +72,24 @@ h2 {
   font-size: 14px;
 }
 
-/* Red Delete button */
-.delete-btn {
-  background-color: #dc2626;
-  color: white;
-  border: none;
-  padding: 6px 12px;
-  border-radius: 4px;
-  cursor: pointer;
-}
-
-.empty {
-  color: #666;
-}
-
-.back-btn {
-  background-color: #2563eb;
-  color: white;
-  border: none;
-  padding: 8px 14px;
-  border-radius: 6px;
-  cursor: pointer;
-  font-size: 14px;
-  margin-bottom: 16px;
-}
-
-.back-btn:hover {
-  background-color: #1d4ed8;
-}
-
 .website-info {
   flex: 1;
   cursor: pointer;
 }
 
-/* Website detail dashboard */
-.container.detail-dashboard {
-  max-width: 1000px;
-}
-
-.summary-card {
-  padding: 20px;
-  margin-bottom: 16px;
-  border: 1px solid #e5e7eb;
-  border-radius: 8px;
-  background: white;
-}
-
-.detail-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 16px;
-}
-
-.detail-heading h1 {
-  margin-bottom: 8px;
-}
-
-.detail-heading p {
-  margin: 0;
-  color: #555;
-  overflow-wrap: anywhere;
-}
-
-.status-summary {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 6px;
-}
-
-.status-label {
-  color: #64748b;
-  font-size: 13px;
-}
-
-.status-pill {
-  flex-shrink: 0;
-  padding: 7px 12px;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 700;
-}
-
-.status-pill.is-up {
-  color: #166534;
-  background: #dcfce7;
-}
-
-.status-pill.is-down {
-  color: #991b1b;
-  background: #fee2e2;
-}
-
-.status-pill.is-empty {
-  color: #475569;
-  background: #e2e8f0;
-}
-
-.summary-stats {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 20px;
-}
-
-.summary-stat {
-  padding: 14px;
-  border-radius: 6px;
-  background: #f8fafc;
-}
-
-.summary-stat span {
-  display: block;
-  margin-bottom: 6px;
-  color: #64748b;
-  font-size: 14px;
-}
-
-.summary-stat strong {
-  font-size: 22px;
-}
-
-.time-range-row {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 16px;
-}
-
-.time-range-buttons {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-
-.range-button {
-  padding: 7px 11px;
-  border: 1px solid #cbd5e1;
-  border-radius: 5px;
-  background: white;
+.delete-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  background-color: #dc2626;
   cursor: pointer;
 }
 
-.range-button.active {
-  color: white;
-  border-color: #2563eb;
-  background: #2563eb;
+.delete-btn:hover {
+  background-color: #b91c1c;
 }
 
-@media (max-width: 640px) {
-  .container.detail-dashboard {
-    margin: 16px auto;
-    padding: 16px;
-  }
-
-  .detail-heading,
-  .time-range-row {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .status-summary {
-    align-items: flex-start;
-  }
-
-  .summary-stats {
-    grid-template-columns: 1fr;
-  }
+.empty {
+  color: #666;
 }
