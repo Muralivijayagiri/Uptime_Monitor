@@ -25,6 +25,10 @@
   background: white;
 }
 
+.analytics-error {
+  color: #b91c1c;
+}
+
 .detail-heading {
   display: flex;
   justify-content: space-between;

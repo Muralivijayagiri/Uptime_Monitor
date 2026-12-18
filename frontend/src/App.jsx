@@ -5,7 +5,6 @@ import "./App.css";
 
 function App() {
   const [websites, setWebsites] = useState([]);
-  const [logs, setLogs] = useState([]);
   const [selectedSite, setSelectedSite] = useState(null);
   const [loadError, setLoadError] = useState(null);
 
@@ -26,21 +25,7 @@ function App() {
       }
     }
 
-    async function fetchLogs() {
-      try {
-        const response = await fetch("http://localhost:5000/logs");
-        if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-        const data = await response.json();
-        if (!cancelled) setLogs(data);
-      } catch (error) {
-        console.error("Failed to load logs:", error);
-        if (!cancelled) setLoadError("Could not reach the backend server.");
-      }
-    }
-
     fetchWebsites();
-    fetchLogs();
 
     return function () {
       cancelled = true;
@@ -78,7 +63,6 @@ function App() {
     return (
       <AnalyticsPage
         selectedSite={selectedSite}
-        logs={logs}
         onBack={() => setSelectedSite(null)}
       />
     );

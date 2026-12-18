@@ -72,8 +72,14 @@ app.get("/websites", async function (request, response) {
 // 5. Route to send the latest 50 logs to the frontend
 app.get("/logs", async function (request, response) {
   try {
-    // Sort by timestamp: -1 (newest first) and limit to 50 logs
-    const recentLogs = await Log.find({}).sort({ timestamp: -1 }).limit(50);
+    const websiteUrl = request.query.website_url;
+    const filter = websiteUrl ? { website_url: websiteUrl } : {};
+    const logsQuery = Log.find(filter).sort({ timestamp: -1 });
+
+    // Keep the regular logs page small, but return all logs for one website.
+    if (!websiteUrl) logsQuery.limit(50);
+
+    const recentLogs = await logsQuery;
     response.json(recentLogs);
   } catch (error) {
     console.error("Error fetching logs:", error);

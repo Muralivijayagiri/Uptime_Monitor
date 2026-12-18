@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import SiteGraphs from "../components/SiteGraphs";
 import "./AnalyticsPage.css";
 
@@ -10,8 +10,40 @@ const RANGE_LENGTHS = {
   "30d": 30 * 24 * 60 * 60 * 1000,
 };
 
-function AnalyticsPage({ selectedSite, logs, onBack }) {
+function AnalyticsPage({ selectedSite, onBack }) {
   const [timeRange, setTimeRange] = useState("All");
+  const [logs, setLogs] = useState([]);
+  const [logError, setLogError] = useState(null);
+
+  // Load this website's logs now and refresh them every 30 seconds.
+  useEffect(() => {
+    let cancelled = false;
+    const query = new URLSearchParams({ website_url: selectedSite.url });
+
+    async function fetchSiteLogs() {
+      try {
+        const response = await fetch(`http://localhost:5000/logs?${query.toString()}`);
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const data = await response.json();
+        if (!cancelled) {
+          setLogs(data);
+          setLogError(null);
+        }
+      } catch (error) {
+        console.error("Failed to load website logs:", error);
+        if (!cancelled) setLogError("Could not refresh this website's checks.");
+      }
+    }
+
+    fetchSiteLogs();
+    const refreshInterval = setInterval(fetchSiteLogs, 30_000);
+
+    return () => {
+      cancelled = true;
+      clearInterval(refreshInterval);
+    };
+  }, [selectedSite.url]);
 
   // Keep this website's logs, convert latency to milliseconds, and sort by time.
   const siteLogs = useMemo(() => {
@@ -128,6 +160,8 @@ function AnalyticsPage({ selectedSite, logs, onBack }) {
           </div>
         </div>
       </section>
+
+      {logError && <p className="analytics-error">{logError}</p>}
 
       <div className="time-range-row">
         <span>Time range</span>
