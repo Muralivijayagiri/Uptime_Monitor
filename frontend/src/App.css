@@ -118,8 +118,7 @@ h2 {
   max-width: 1000px;
 }
 
-.summary-card,
-.chart-card {
+.summary-card {
   padding: 20px;
   margin-bottom: 16px;
   border: 1px solid #e5e7eb;
@@ -229,89 +228,6 @@ h2 {
   color: white;
   border-color: #2563eb;
   background: #2563eb;
-}
-
-.chart-card {
-  overflow: hidden;
-}
-
-.chart-heading {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 14px;
-}
-
-.chart-heading h2 {
-  margin: 0;
-  font-size: 18px;
-}
-
-.chart-heading span {
-  color: #64748b;
-  font-size: 13px;
-}
-
-.heartbeat-bars {
-  display: flex;
-  gap: 3px;
-  min-height: 36px;
-  overflow-x: auto;
-  padding: 2px;
-}
-
-.heartbeat-bar {
-  flex: 1 0 5px;
-  min-width: 5px;
-  height: 32px;
-  border-radius: 3px;
-}
-
-.heartbeat-bar.up,
-.legend-mark.up {
-  background: #22c55e;
-}
-
-.heartbeat-bar.degraded,
-.legend-mark.degraded {
-  background: #eab308;
-}
-
-.heartbeat-bar.down,
-.legend-mark.down {
-  background: #ef4444;
-}
-
-.heartbeat-legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 14px;
-  color: #64748b;
-  font-size: 13px;
-}
-
-.legend-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.legend-mark {
-  display: inline-block;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-}
-
-.latency-chart {
-  width: 100%;
-  height: 250px;
-}
-
-.chart-empty {
-  color: #64748b;
 }
 
 @media (max-width: 640px) {
