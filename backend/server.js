@@ -102,4 +102,15 @@ app.delete("/websites/:id", async function (request, response) {
   }
 });
 
+// Friendly health response when opening the root backend URL in a browser
+app.get("/", (req, res) => {
+  res.json({
+    status: "UP",
+    message: "Yes, I monitor websites — and yes, I am awake too.",
+    tip: "Try /websites to see the watched sites, or /logs for check history.",
+    endpoints: ["/websites", "/logs"],
+  });
+});
+
+
 startServer();
