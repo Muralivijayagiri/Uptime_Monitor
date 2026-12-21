@@ -32,9 +32,11 @@ h2 {
 
 .add-form input {
   flex: 1;
+  min-width: 0;
   padding: 10px;
   border: 1px solid #ccc;
   border-radius: 4px;
+  font-size: 16px;
 }
 
 .add-form button {
@@ -60,6 +62,7 @@ h2 {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   padding: 12px;
   margin-bottom: 10px;
   border: 1px solid #e5e7eb;
@@ -70,10 +73,12 @@ h2 {
   margin: 4px 0 0;
   color: #555;
   font-size: 14px;
+  overflow-wrap: anywhere;
 }
 
 .website-info {
   flex: 1;
+  min-width: 0;
   cursor: pointer;
 }
 
@@ -84,6 +89,7 @@ h2 {
   color: white;
   background-color: #dc2626;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .delete-btn:hover {
@@ -92,4 +98,25 @@ h2 {
 
 .empty {
   color: #666;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 600px) {
+  body {
+    padding: 12px;
+  }
+
+  .container {
+    margin: 16px auto;
+    padding: 16px;
+  }
+
+  .add-form {
+    flex-direction: column;
+  }
+
+  .add-form button {
+    width: 100%;
+    padding: 12px;
+  }
 }
